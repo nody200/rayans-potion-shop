@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAYAN'S WONDERLAND</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@700;900&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f8efdf;color:#594765;font-family:Amiri,serif}
+header{text-align:center;padding:18px 10px;background:linear-gradient(120deg,#f8d9df,#e8ddfa,#d9f0e7)}
+h1{font:900 clamp(24px,5vw,42px) Nunito,sans-serif;color:#765b91;margin:0;letter-spacing:1px}
+header p{margin:5px 0 0;font-size:18px}
+.screen{display:none;min-height:calc(100vh - 112px);padding:18px 14px 30px}.screen.active{display:block}
+.intro{text-align:center;margin:8px auto 16px;font-size:19px}
+.map{position:relative;max-width:980px;min-height:650px;margin:auto;border:9px solid #fff9e9;border-radius:30px;overflow:hidden;background:
+radial-gradient(ellipse at 50% 50%,#c9e9b8 0 20%,transparent 21%),
+radial-gradient(ellipse at 10% 80%,#b8dfa9 0 15%,transparent 16%),
+radial-gradient(ellipse at 88% 17%,#b8e2b6 0 15%,transparent 16%),
+linear-gradient(135deg,#d9efca,#b9dfa9 55%,#d0e9bb);box-shadow:0 12px 30px #66533b2b}
+.path{position:absolute;inset:0;pointer-events:none;background:linear-gradient(30deg,transparent 46%,#f6dfb5 46% 51%,transparent 51%),linear-gradient(150deg,transparent 46%,#f6dfb5 46% 51%,transparent 51%);opacity:.8}
+.lake{position:absolute;width:165px;height:105px;left:4%;top:40%;border-radius:50%;background:#9bd8eb;border:7px solid #d7f4f2;transform:rotate(-18deg)}
+.lake:after{content:"✦ ♡ ✦";position:absolute;inset:32px 0;text-align:center;color:white;font-size:22px}
+.building{position:absolute;width:150px;min-height:118px;border:0;border-radius:24px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#51405d;box-shadow:0 7px 0 #8e779b55,0 10px 18px #4c5b3b35;transition:.18s;padding:8px}
+.building:hover{transform:translateY(-6px) scale(1.04)}.building .emoji{font-size:48px;line-height:1.1}.building b{font:900 14px Nunito}.building small{font-size:13px}
+.castle{left:42%;top:6%;background:#f4d8f2}.museum{left:7%;top:13%;background:#ffe7b2}.cafe{right:7%;top:13%;background:#f8cbd7}.garden{left:10%;bottom:9%;background:#d7f0c8}.library{right:10%;bottom:9%;background:#d9d4f5}.observatory{left:42%;bottom:7%;background:#c9eafa}
+.tree{position:absolute;font-size:35px}.t1{left:28%;top:8%}.t2{right:28%;top:8%}.t3{left:29%;bottom:8%}.t4{right:28%;bottom:8%}
+.map-sign{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff9e9dd;border:2px dashed #b49ac8;border-radius:18px;padding:12px 16px;text-align:center;font-size:18px;min-width:185px}
+.map-sign strong{display:block;font:900 13px Nunito;letter-spacing:1px}
+.place-screen{max-width:760px;margin:12px auto;text-align:center}
+.scene{border-radius:30px;padding:30px 20px 35px;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 30px #66533b22;border:8px solid #fff9e9}
+.scene .big{font-size:82px;line-height:1.2}.scene h2{font-size:34px;margin:10px 0 5px}.scene p{font-size:23px;line-height:1.9;max-width:570px;margin:8px auto}
+.scene .extra{display:none;background:#ffffffc9;border:2px dashed #9f83b8;border-radius:20px;padding:15px 18px;font-size:21px;line-height:1.8;max-width:560px;margin:14px auto}
+.choice-area{width:100%;max-width:650px;margin:16px auto 0}
+.choice-title{font-size:19px;font-weight:bold;margin:8px 0 12px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;width:100%}
+.choice{border:2px solid #ffffffc9;border-radius:18px;background:#fffdf5;color:#594765;padding:12px 8px;cursor:pointer;font-family:Amiri,serif;font-size:17px;box-shadow:0 4px 10px #59476518;transition:.18s}
+.choice:hover,.choice:focus{transform:translateY(-3px);outline:2px solid #9f83b8}
+.choice .choice-icon{display:block;font-size:34px;margin-bottom:3px}
+.choice-result{display:none;margin:14px auto 0;padding:15px 17px;border-radius:20px;background:#ffffffd9;border:2px dashed #9f83b8;font-size:20px;line-height:1.8;max-width:570px;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:18px;padding:12px 22px;font:900 15px Nunito;cursor:pointer;background:#80669b;color:white;box-shadow:0 4px 0 #5d4772}
+.btn.secondary{background:#fff9e9;color:#695477;box-shadow:0 4px 0 #d9c9df}
+.hint{text-align:center;font-size:17px;margin:10px}
+footer{text-align:center;padding:10px;color:#745f7c}
+@media(max-width:600px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choice{font-size:16px;padding:10px 6px}.choice-result{font-size:19px}.map{min-height:690px}.building{width:118px;min-height:105px}.building .emoji{font-size:40px}.building b{font-size:12px}.castle{left:35%;top:5%}.museum{left:3%;top:22%}.cafe{right:3%;top:22%}.garden{left:3%;bottom:7%}.library{right:3%;bottom:7%}.observatory{left:35%;bottom:5%}.lake{width:110px;height:72px;top:47%}.map-sign{top:51%;min-width:150px;font-size:16px}.scene{min-height:480px}.scene p{font-size:21px}}
+</style></head>
+<body>
+<header><h1>RAYAN'S WONDERLAND</h1><p>مدينة صغيرة صُنعت بمحبة لريان ♡</p></header>
+<section id="home" class="screen active">
+<p class="intro">أهلًا بكِ في مدينتك يا ريان! اختاري مبنى واضغطي عليه لتدخلي عالمه الخاص ✨</p>
+<main class="map"><div class="path"></div><div class="lake"></div>
+<span class="tree t1">🌳</span><span class="tree t2">🌲</span><span class="tree t3">🌳</span><span class="tree t4">🌲</span>
+<button class="building castle" onclick="go('castle')"><span class="emoji">🏰</span><b>قلعة ريان</b><small>بوابة المفاجآت</small></button>
+<button class="building museum" onclick="go('museum')"><span class="emoji">🎠</span><b>متحف ريان</b><small>أشياء تشبهك</small></button>
+<button class="building cafe" onclick="go('cafe')"><span class="emoji">🍰</span><b>مقهى السوالف</b><small>طاولة لنا</small></button>
+<button class="building garden" onclick="go('garden')"><span class="emoji">🌷</span><b>حديقة الأمنيات</b><small>أمنية لك</small></button>
+<button class="building library" onclick="go('library')"><span class="emoji">📚</span><b>مكتبة الذكريات</b><small>حكاياتنا</small></button>
+<button class="building observatory" onclick="go('observatory')"><span class="emoji">🌟</span><b>مرصد النجوم</b><small>نجمتك القديمة</small></button>
+<div class="map-sign"><strong>WELCOME, RAYAN</strong>كل زاوية تخبّي لك شيئًا ♡</div>
+</main><p class="hint">تقدرين ترجعين للخريطة بأي وقت وتزورين كل المباني</p>
+</section>
+<section id="place" class="screen"><div class="place-screen"><div class="scene" id="scene">
+<div class="big" id="icon"></div><h2 id="title"></h2><p id="body"></p><div class="extra" id="extra"></div>
+<div class="choice-area" id="choiceArea">
+<div class="choice-title" id="choiceTitle">اختاري شيئًا لتكتشفي مفاجأته</div>
+<div class="choices" id="choices"></div>
+<div class="choice-result" id="choiceResult" aria-live="polite"></div>
+</div>
+</div><div class="actions"><button class="btn" id="reveal" onclick="revealExtra()">افتحي المفاجأة</button><button class="btn secondary" onclick="goHome()">↩ الرجوع إلى المدينة</button></div></div></section>
+<footer>صُنعت هذه المدينة لتكون لكِ وحدكِ · كل عام وأنتِ بخير يا ريان ♡</footer>
+<script>
+const data={
+castle:{icon:'🏰',title:'قلعة ريان',color:'#f4d8f2',body:'مرحبًا بكِ في مملكتك يا ريان! هذه المدينة بكل ألوانها وتفاصيلها صُنعت لكِ، لأنك تستحقين عالمًا مليئًا بالأشياء الجميلة.',extra:'رسالة من صاحبة المدينة: أتمنى أن تبقى أيامك مليئة بالضحكات، وأن تجدي في كل يوم سببًا جديدًا للفرح. كل عام وأنتِ بخير يا أجمل ريان.'},
+museum:{icon:'🎠',title:'متحف ريان',color:'#ffe7b2',body:'هذا المتحف لا يعرض لوحات أو تحفًا عادية؛ بل يحتفظ بأشياء صغيرة تجعل ريان مميزة.',extra:'المعروض الأول: طيبتك التي تظهر في تفاصيلك، وروحك الحلوة، والطريقة التي تجعلين بها وجودك لطيفًا. المعروض الثاني: ضحكتك، وهي قطعة نادرة لا تتكرر.'},
+cafe:{icon:'🍰',title:'مقهى السوالف',color:'#f8cbd7',body:'وصلتِ إلى مقهاك المفضل! اختاري طاولتك وخذي راحتك، هنا الوقت يمشي على مهل والسوالف ما لها نهاية.',extra:'طلب اليوم: قطعة كيك بالفراولة ومشروبك المفضل. وعلى الطاولة حجز دائم لصاحبة المدينة وصديقتها، لجلسات ضحك وسوالف لا تنتهي.'},
+garden:{icon:'🌷',title:'حديقة الأمنيات',color:'#d7f0c8',body:'كل زهرة في هذه الحديقة تحمل أمنية صغيرة لكِ. تجولي بينها واختاري أمنيتك لهذا العام.',extra:'أمنيتي لكِ: أن تكون سنتك الجديدة خفيفة على قلبك، مليئة بالفرص الجميلة، والأشخاص الصادقين، واللحظات التي تتمنين لو أنها تطول.'},
+library:{icon:'📚',title:'مكتبة الذكريات',color:'#d9d4f5',body:'هنا تُحفظ الحكايات التي لا نريد لها أن تضيع، واللحظات التي تجعل الصداقة شيئًا ثمينًا.',extra:'إلى ريان: من الجميل أن تصادفنا أشخاصًا يتركون في أيامنا أثرًا لطيفًا. وأنا سعيدة أن صداقتنا صارت واحدة من هذه الحكايات التي أحب الاحتفاظ بها.'},
+observatory:{icon:'🌟',title:'مرصد النجوم',color:'#c9eafa',body:'ارفعي عينيكِ إلى السماء… هل ترين تلك النجمة التي تلمع أكثر من غيرها؟ إنها نجمتك التي أهديتك إياها، وما زالت تحتفظ بمكانها هنا.',extra:'في المرة السابقة أهديتك نجمة لأنك نجمتي، أما اليوم فأهديك مدينة كاملة. وإذا ضعتِ في زحمتها، تذكري أن هناك نجمة هنا تحمل لكِ محبة صاحبة هذه المدينة. كل عام وأنتِ بخير.'}
+};
+const discoveries = {
+castle:{
+ title:'اختاري جوهرة من كنوز القلعة',
+ items:[
+  ['💎','جوهرة اللطف','لأن فيكِ لطفًا يظهر حتى في أبسط تصرفاتك، ويجعل من حولك يشعرون بالراحة.'],
+  ['👑','تاج الطيبة','هذا التاج لا يليق إلا بقلب كريم مثلك؛ طيبتك من أجمل الأشياء التي تميزك.'],
+  ['🪞','مرآة الروح','لو نظرتِ فيها لرأيتِ إنسانة جميلة بروحها، خفيفة على القلب، وتستحق كل الأشياء الحلوة.'],
+  ['🗝️','مفتاح الأمنيات','أتمنى أن يفتح لكِ هذا العام أبوابًا كثيرة لأشياء انتظرتِها وتستحقينها.']
+ ]},
+museum:{
+ title:'اختاري قطعة من متحفك الخاص',
+ items:[
+  ['🎀','شريط الذكريات','قطعة صغيرة تذكّرني بتفاصيلك اللطيفة، وبأن الأشياء البسيطة معك تصير أجمل.'],
+  ['🧸','الدبدوب الودود','يمثل دفء وجودك؛ أنتِ من الأشخاص الذين يجعلون المكان ألطف بمجرد حضورهم.'],
+  ['🦋','الفراشة النادرة','ترمز لروحك الجميلة والمميزة، وللأثر الحلو الذي تتركينه دون أن تنتبهي.'],
+  ['🎨','لوحة ريان','لوحة بألوان كثيرة؛ لأنك لستِ صفة واحدة، بل تفاصيل جميلة كثيرة تجتمع فيكِ.']
+ ]},
+cafe:{
+ title:'وش تشتهين من واجهة الحلويات؟',
+ items:[
+  ['🍓','كيكة الفراولة','حلاوتها تذكّرني بضحكتك؛ أتمنى ما تفارقك الضحكة ولا تخفّ الأيام الحلوة من سنتك.'],
+  ['🍫','كيكة الشوكولاتة','اختيار غنيّ ولذيذ، مثلك تمامًا؛ وجودك يضيف للحظات نكهة مختلفة.'],
+  ['🍰','تشيز كيك','لكِ جلسة طويلة من السوالف والضحك، بلا استعجال ولا نهاية قريبة.'],
+  ['🧁','كب كيك','حجمها صغير لكن فرحتها كبيرة؛ أتمنى تمتلئ أيامك بمفاجآت صغيرة تسعدك.']
+ ]},
+garden:{
+ title:'اختاري زهرة من حديقة الأمنيات',
+ items:[
+  ['🌷','زهرة التوليب','أتمنى لكِ بداية جميلة لكل شيء تتمنينه، وأيامًا تزهر فيها أحلامك واحدة تلو الأخرى.'],
+  ['🌻','زهرة دوّار الشمس','أتمنى أن تجدي النور والفرح في أيامك، وأن تبقي محاطة بكل ما يمنحك البهجة.'],
+  ['🌹','الوردة الوردية','أمنية بأن تنالي حبًا صادقًا، ورفقة طيبة، وأوقاتًا تشبه قلبك الجميل.'],
+  ['🪻','زهرة اللافندر','أتمنى لقلبك راحة وطمأنينة، ولسنتك لحظات هادئة وجميلة تستحقينها.']
+ ]},
+library:{
+ title:'اختاري كتابًا وافتحي صفحته',
+ items:[
+  ['📖','حكاية البداية','في أول صفحات الحكاية لم نكن نعرف كم ستصبح هذه الصداقة عزيزة، لكنني سعيدة بكل صفحة أوصلتنا إلى هنا.'],
+  ['💌','رسالة لم تُرسل','لو كتبت لكِ كل مرة أسعدني فيها وجودك، لاحتجت مكتبة كاملة؛ يكفيني أنكِ صرتِ من الأشخاص الغاليين عليّ.'],
+  ['🌙','ليلة من السوالف','بعض الأحاديث تنتهي، لكن أثرها يبقى. أتمنى أن يكون لنا دائمًا وقت لسوالف جديدة وذكريات أكثر.'],
+  ['📚','الفصل القادم','لا أعرف ماذا تخبئ لنا الأيام، لكن أتمنى أن تكون فصولك القادمة مليئة بالنجاح والفرح والأشياء التي تحبينها.']
+ ]},
+observatory:{
+ title:'اختاري نجمة من سمائك',
+ items:[
+  ['⭐','نجمة الأمنيات','أتمنى أن تتحقق لكِ أمنية عزيزة، وأن تلمعي في كل طريق تختارينه.'],
+  ['🌟','نجمة الحظ','كلما بدأتِ شيئًا جديدًا، أتمنى أن ترافقك الفرص الجميلة والتوفيق.'],
+  ['✨','نجمة المفاجآت','أتمنى أن تفاجئك الحياة بأشياء أجمل مما خططتِ له، وبأيام تستحق الانتظار.'],
+  ['🌠','نجمة لا تغيب','تتذكرين نجمتك الأولى؟ ما زالت هنا. واليوم حولتها لكِ إلى مدينة كاملة، لأنك تستحقين أكثر من نجمة.']
+ ]}
+};
+function go(id){const p=data[id];if(!p)return;document.getElementById('home').classList.remove('active');document.getElementById('place').classList.add('active');document.getElementById('icon').textContent=p.icon;document.getElementById('title').textContent=p.title;document.getElementById('body').textContent=p.body;document.getElementById('extra').textContent=p.extra;document.getElementById('extra').style.display='none';document.getElementById('scene').style.background=p.color;document.getElementById('reveal').style.display='inline-block';renderChoices(id);window.scrollTo(0,0)}
+function renderChoices(id){const set=discoveries[id];const box=document.getElementById('choices');box.innerHTML='';document.getElementById('choiceTitle').textContent=set.title;document.getElementById('choiceResult').style.display='none';document.getElementById('choiceResult').textContent='';set.items.forEach((item,index)=>{const button=document.createElement('button');button.className='choice';button.type='button';button.innerHTML='<span class="choice-icon">'+item[0]+'</span>'+item[1];button.addEventListener('click',()=>{const result=document.getElementById('choiceResult');result.innerHTML='<strong>'+item[1]+'</strong><br>'+item[2];result.style.display='block';box.querySelectorAll('.choice').forEach(b=>b.style.background='#fffdf5');button.style.background='#f4e6fa';});box.appendChild(button);});}
+function goHome(){document.getElementById('place').classList.remove('active');document.getElementById('home').classList.add('active');window.scrollTo(0,0)}
+function revealExtra(){document.getElementById('extra').style.display='block';document.getElementById('reveal').style.display='none'}
+</script></body></html>
